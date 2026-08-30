@@ -1,0 +1,64 @@
+﻿  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket Skills App</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+      .fade-out {
+        opacity: 0;
+        transition: opacity 0.8s ease;
+      }
+    </style>
+  </head>
+  <body>
+  <div id="loading-screen" class="loading-screen">
+    <div class="cricket-ball"></div>
+  </div>
+    <div id="start-page" class="start-page">
+      <div class="start-content">
+        <div class="welcome-container">
+          <div class="welcome-graphic">
+            <div class="cricket-ball-welcome"></div>
+          </div>
+          <h1 class="welcome-title">🏏Cricket Skills App🏏</h1>
+          <p class="welcome-subtitle">Master the Art of Cricket Through Interactive Learning</p>
+          <p class="welcome-description">Learn batting, bowling, fielding, and cricket rules with engaging lessons and challenging quizzes!</p>
+          <div class="button-group">
+            <button id="start-btn" class="btn-primary">Start Learning Now</button>
+            <button id="signin-redirect-btn" class="btn-secondary">Sign In / Register</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="app-content" class="app-content" style="display:none;">
+      <header class="app-header">
+        <div class="header-left">
+          <button class="profile-emoji-btn" id="profileEmojiBtn" style="display:none;" onclick="openProfileModal()">👤</button>
+          <h1 class="app-title">🏏Cricket Skills App🏏</h1>
+        </div>
+        <nav class="main-nav">
+          <div class="nav-buttons">
+            <button class="filter-btn active" data-category="All">All</button>
+            <button class="filter-btn" data-category="Batting">Batting</button>
+            <button class="filter-btn" data-category="Bowling">Bowling</button>
+            <button class="filter-btn" data-category="Fielding">Fielding</button>
+            <button class="filter-btn" data-category="Rules">Rules</button>
+            <button id="quiz-tab" class="filter-btn">Quiz</button>
+        </nav>
+      </header>
+  <div id="cricket-message" class="cricket-message">🏏 Welcome! Let’s learn and play cricket the smart way!</div>
+  <section id="cricket-facts"><h2>🏆 Fun Cricket Facts</h2><ul><li>⚡ The first-ever international cricket match was played between the USA and Canada in 1844!</li><li>🏏 Sachin Tendulkar has faced over 30,000 balls in international cricket.</li><li>🌍 The Cricket World Cup is the world’s most-watched sporting event after the FIFA World Cup.</li><li>🎯 The fastest ball ever bowled was 161.3 km/h by Shoaib Akhtar (Pakistan) in 2003.</li><li>🏟️ The largest cricket stadium in the world is the Narendra Modi Stadium in India.</li></ul></section>
+      <input type="text" id="search" placeholder="🔍 Search lessons..." class="search-bar">
+      <section id="lesson-section" class="lesson-section"><div id="lesson-container"></div></section>
+      <section id="quiz-section" style="display:none;"><div class="quiz-container"><div id="quiz"></div><button id="next-btn">Next</button></div></section>
+    </div>
+    <div id="profileModal" class="profile-modal" style="display:none;"><div class="profile-modal-content"><span class="close-profile-modal" onclick="closeProfileModal()">&times;</span><div class="profile-modal-header"><div class="profile-modal-avatar">👤</div><h2 id="modalProfileName">User Name</h2></div><div class="profile-modal-details"><div class="detail-item"><span class="detail-label">Email:</span><span class="detail-value" id="modalProfileEmail">user@example.com</span></div><div class="detail-item"><span class="detail-label">Member Since:</span><span class="detail-value" id="modalProfileDate">Today</span></div><div class="detail-item"><span class="detail-label">Status:</span><span class="detail-value">✅ Active</span></div></div><button class="logout-btn-modal" onclick="handleLogout()">Logout</button></div></div>
+    <div id="videoModal" class="modal"><div class="modal-content"><span id="closeModal">&times;</span><div id="modalTitle"></div><div id="modalVideo"></div><div id="modalDescription"></div><div id="modalDetails"></div></div></div>
+    <footer><p>© 2025 Cricket Skills App | Learn. Practice. Play.</p></footer>
+  <script>window.addEventListener("load", () => {const loader = document.getElementById("loading-screen");const startPage = document.getElementById("start-page");setTimeout(() => {loader.style.display = "none";loader.style.zIndex = "-1";startPage.style.display = "block";}, 3000);});</script>
+    <script src="script.js"></script>
+    <script>document.addEventListener("DOMContentLoaded", () => {const messages = ["🏏 Tip: Keep your eyes on the ball till the very last moment!","🎯 Bowling Fact: A good line and length can outsmart even the best batsmen.","💪 Fielding Tip: Always stay on your toes and anticipate the ball.","🌟 Cricket Fun Fact: A Test match can last up to 5 days!","🔥 Motivation: Every great cricketer started with practice. Keep going!"];const msgBox = document.getElementById("cricket-message");let index = 0; if (msgBox) {setInterval(() => {msgBox.style.opacity = 0; setTimeout(() => {msgBox.textContent = messages[index];msgBox.style.opacity = 1; index = (index + 1) % messages.length;}, 500);}, 4000);} });</script>
+  </body>
+  </html>
